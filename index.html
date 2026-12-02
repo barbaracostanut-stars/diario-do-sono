@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário de Observação do Sono</title>
+<style>
+:root {
+  --plum:#765d79;
+  --lilac:#eee8ef;
+  --ink:#39333b;
+  --muted:#817782;
+  --paper:#fcfafb;
+  --line:#e5dce6;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  padding:22px 14px;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+  line-height:1.65;
+}
+main {max-width:690px;margin:auto}
+header {
+  text-align:center;
+  padding:38px 22px;
+  background:#f1ebf2;
+  border-radius:20px;
+  margin-bottom:22px;
+}
+.ornament {width:95px;height:75px;margin:auto auto 15px}
+.eyebrow {
+  color:var(--plum);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+h1 {
+  font-family:Georgia,serif;
+  color:var(--plum);
+  font-size:34px;
+  font-weight:normal;
+  line-height:1.2;
+  margin:12px 0;
+}
+h2 {
+  font-family:Georgia,serif;
+  font-size:23px;
+  color:var(--plum);
+  font-weight:normal;
+}
+p {margin:10px 0}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:18px;
+}
+.subtitle {color:var(--muted)}
+.hint {
+  background:#f6f1f6;
+  border-left:3px solid var(--plum);
+  padding:14px;
+  font-size:14px;
+  margin-top:18px;
+}
+label {
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  margin:17px 0 7px;
+}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  font:inherit;
+  font-size:15px;
+  background:white;
+  color:var(--ink);
+}
+textarea {min-height:85px;resize:vertical}
+.days {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin:20px 0;
+}
+.day {
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:12px 2px;
+  background:white;
+  color:var(--plum);
+  cursor:pointer;
+}
+.day.active {background:var(--plum);color:white}
+.day.done {border-bottom:3px solid #a48aa7}
+.question {margin-bottom:20px}
+.question label {font-weight:500}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px;
+}
+button {
+  border:0;
+  border-radius:9px;
+  padding:13px 17px;
+  cursor:pointer;
+  font-size:14px;
+}
+.primary {background:var(--plum);color:white}
+.secondary {background:var(--lilac);color:var(--plum)}
+.status {font-size:12px;color:var(--muted);margin-top:10px}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-family:Georgia,serif;
+  padding:25px 10px;
+}
+@media(max-width:420px) {
+  body {padding:12px 9px}
+  .card {padding:19px}
+  h1 {font-size:29px}
+}
+@media print {
+  body {background:white;padding:0}
+  .no-print {display:none!important}
+  .card,header {box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<svg class="ornament" viewBox="0 0 100 80" fill="none"
+stroke="#927a96" stroke-width="1.1">
+  <path d="M50 68 C50 48 47 35 50 12"/>
+  <path d="M50 43 C32 44 20 31 24 19 C39 18 49 28 50 43Z"/>
+  <path d="M50 55 C68 54 81 42 76 30 C62 30 52 40 50 55Z"/>
+  <path d="M50 12 C40 8 40 0 50 2 C60 0 60 8 50 12Z"/>
+  <path d="M18 68 Q50 60 82 68"/>
+  <path d="M12 73 Q50 65 88 73"/>
+</svg>
+<div class="eyebrow">Autoconhecimento e bem-estar</div>
+<h1>Meu Diário do Sono</h1>
+<p class="subtitle">Cinco dias para observar como você dorme.</p>
+<p>Antes de começarmos o nosso Desafio do Sono, queremos convidar você a olhar com mais atenção para suas noites e reconhecer seus hábitos.</p>
+</header>
+
+<section class="card">
+<h2>Antes de começar</h2>
+<p>Durante os próximos cinco dias, nossa proposta é observar como está seu sono atualmente.</p>
+<p>Não tente mudar sua rotina ou criar novos hábitos neste momento. Apenas observe como seu corpo e sua mente se comportam.</p>
+<div class="hint">
+Não é necessário preencher tudo de uma vez. Reserve alguns minutos pela manhã para registrar como foi sua noite anterior.
+</div>
+<label>Seu nome</label>
+<input id="nome" placeholder="Digite seu nome">
+<label>Data de início da observação</label>
+<input id="inicio" type="date">
+</section>
+
+<section class="card">
+<h2>Minha observação diária</h2>
+<p class="subtitle">Selecione o dia e registre suas percepções.</p>
+<div class="days no-print" id="days"></div>
+<div id="registro"></div>
+<div class="actions no-print">
+<button class="primary" onclick="salvarDia()">Salvar registro</button>
+<button class="secondary" onclick="proximo()">Próximo dia</button>
+</div>
+<div class="status" id="status">Seus registros são salvos neste dispositivo.</div>
+</section>
+
+<section class="card">
+<h2>Minha reflexão ao final dos cinco dias</h2>
+<p>Agora que você observou seu sono durante alguns dias, reserve um momento para refletir:</p>
+<label>1. O que mais chamou sua atenção durante essa semana?</label>
+<textarea id="ref1" placeholder="Registre suas percepções..."></textarea>
+<label>2. Você percebeu algum hábito ou comportamento que pode estar influenciando seu sono?</label>
+<textarea id="ref2" placeholder="Conte o que observou..."></textarea>
+<label>3. O que você gostaria de melhorar em relação ao seu sono?</label>
+<textarea id="ref3" placeholder="Escreva suas expectativas..."></textarea>
+</section>
+
+<section class="card" style="text-align:center">
+<svg width="65" height="55" viewBox="0 0 65 55" fill="none"
+stroke="#927a96" stroke-width="1.1">
+<path d="M36 5 C14 8 13 39 35 47 C47 51 58 43 59 31 C44 40 27 25 36 5Z"/>
+<path d="M8 14 Q15 8 22 14 M11 43 Q17 37 23 43"/>
+<circle cx="49" cy="8" r="2"/>
+</svg>
+<h2>Um convite ao autocuidado</h2>
+<p>Conhecer nossos hábitos é o primeiro passo para construir mudanças mais conscientes.</p>
+<p>Não existe certo ou errado neste exercício. Existe observação, autoconhecimento e a oportunidade de cuidar melhor de você.</p>
+<p style="color:var(--plum);font-family:Georgia,serif">
+Nos vemos no Desafio do Sono.
+</p>
+</section>
+
+<div class="no-print" style="text-align:center;margin:25px 0">
+<button class="primary" onclick="exportar()">Finalizar e baixar meu diário</button>
+<p class="status">Depois de baixar, envie o arquivo para a organização do desafio pelo WhatsApp ou e-mail.</p>
+<button class="secondary" onclick="window.print()">Imprimir / Salvar em PDF</button>
+</div>
+
+<footer>
+Um olhar mais atento para suas noites começa aqui.
+</footer>
+</main>
+
+<script>
+const perguntas = [
+ {id:"cama",t:"Que horas costumo ir para a cama?",type:"time"},
+ {id:"demora",t:"Quanto tempo aproximadamente demoro para dormir?",type:"select",
+  op:["Menos de 15 minutos","De 15 a 30 minutos","De 30 a 60 minutos","Mais de 1 hora"]},
+ {id:"acordar",t:"Acordo durante a madrugada? Quantas vezes?",type:"select",
+  op:["Não acordo","1 vez","2 vezes","3 vezes ou mais"]},
+ {id:"reparador",t:"Quando acordo, sinto que tive um sono reparador?",type:"select",
+  op:["Sim, na maioria das vezes","Às vezes","Raramente","Não, acordo sem me sentir descansada"]},
+ {id:"acordarhora",t:"Que horas costumo acordar?",type:"time"},
+ {id:"cansaco",t:"Sinto sono ou cansaço durante o dia?",type:"select",
+  op:["Não","Poucas vezes","Frequentemente","Todos os dias"]},
+ {id:"pensamentos",t:"Costumo deitar com muitos pensamentos ou preocupações?",type:"select",
+  op:["Não","Às vezes","Frequentemente","Quase todas as noites"]},
+ {id:"celular",t:"Costumo usar o celular até pegar no sono?",type:"select",
+  op:["Não","Às vezes","Frequentemente","Todas as noites"]}
+];
+
+let dia=0;
+let dados=JSON.parse(localStorage.getItem("sono5dados")||"{}");
+
+function persistir() {
+ localStorage.setItem("sono5dados",JSON.stringify(dados));
+ localStorage.setItem("sono5nome",document.getElementById("nome").value);
+ localStorage.setItem("sono5inicio",document.getElementById("inicio").value);
+ ["ref1","ref2","ref3"].forEach(id=>
+  localStorage.setItem("sono5"+id,document.getElementById(id).value));
+}
+
+function capturar() {
+ let r={};
+ perguntas.forEach(p=>{
+  let el=document.getElementById(p.id);
+  if(el) r[p.id]=el.value;
+ });
+ let obs=document.getElementById("obs");
+ if(obs) r.obs=obs.value;
+ dados[dia]=r;
+ persistir();
+}
+
+function montar() {
+ document.getElementById("days").innerHTML=
+  Array.from({length:5},(_,i)=>
+   `<button class="day ${i===dia?'active':''} ${dados[i]?'done':''}"
+   onclick="abrir(${i})">Dia ${i+1}${dados[i]?' ✓':''}</button>`
+  ).join("");
+
+ let d=dados[dia]||{};
+ document.getElementById("registro").innerHTML=
+ `<h2>Dia ${dia+1}</h2>`+
+ perguntas.map(p=>`
+ <div class="question">
+ <label>${p.t}</label>
+ ${p.type==="time"
+ ?`<input type="time" id="${p.id}" value="${d[p.id]||''}">`
+ :`<select id="${p.id}">
+ <option value="">Selecione uma opção</option>
+ ${p.op.map(o=>`<option ${d[p.id]===o?'selected':''}>${o}</option>`).join("")}
+ </select>`}
+ </div>`).join("")+
+ `<label>Observações adicionais (opcional)</label>
+ <textarea id="obs" placeholder="Algo diferente que você percebeu?">${d.obs||""}</textarea>`;
+}
+
+function salvarDia() {
+ capturar();
+ montar();
+ document.getElementById("status").textContent=
+ "Registro salvo neste dispositivo.";
+}
+
+function abrir(n) {
+ capturar();
+ dia=n;
+ montar();
+}
+
+function proximo() {
+ capturar();
+ if(dia<4) {dia++;montar();}
+ else document.getElementById("status").textContent=
+ "Você concluiu os cinco dias de observação.";
+}
+
+function exportar() {
+ capturar();
+ const nome=document.getElementById("nome").value||"Participante";
+ let texto="DIÁRIO DE OBSERVAÇÃO DO SONO\n";
+ texto+="Nome: "+nome+"\n";
+ texto+="Início: "+document.getElementById("inicio").value+"\n\n";
+
+ for(let i=0;i<5;i++) {
+  texto+="DIA "+(i+1)+"\n";
+  let d=dados[i]||{};
+  perguntas.forEach(p=>{
+   texto+=p.t+"\n"+(d[p.id]||"Não preenchido")+"\n";
+  });
+  texto+="Observações: "+(d.obs||"")+"\n\n";
+ }
+ texto+="REFLEXÃO FINAL\n";
+ texto+="O que mais chamou sua atenção?\n"+
+ document.getElementById("ref1").value+"\n\n";
+ texto+="Hábitos que podem influenciar o sono:\n"+
+ document.getElementById("ref2").value+"\n\n";
+ texto+="O que gostaria de melhorar?\n"+
+ document.getElementById("ref3").value+"\n";
+
+ const blob=new Blob(["\uFEFF"+texto],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Diario-do-Sono-"+nome.replace(/\s+/g,"-")+".txt";
+ a.click();
+ URL.revokeObjectURL(url);
+ document.getElementById("status").textContent=
+ "Arquivo gerado! Agora envie o arquivo para a organização do desafio.";
+}
+
+document.getElementById("nome").value=localStorage.getItem("sono5nome")||"";
+document.getElementById("inicio").value=localStorage.getItem("sono5inicio")||"";
+["ref1","ref2","ref3"].forEach(id=>{
+ document.getElementById(id).value=localStorage.getItem("sono5"+id)||"";
+ document.getElementById(id).addEventListener("input",persistir);
+});
+document.getElementById("nome").addEventListener("input",persistir);
+document.getElementById("inicio").addEventListener("change",persistir);
+montar();
+</script>
+</body>
+</html>
