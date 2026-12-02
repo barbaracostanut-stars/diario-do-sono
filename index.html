@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diário de Observação do Sono</title>
+<title>Meu Diário do Sono</title>
+
 <style>
 :root {
   --plum:#765d79;
@@ -26,22 +27,16 @@ body {
 main {max-width:690px;margin:auto}
 header {
   text-align:center;
-  padding:38px 22px;
+  padding:35px 22px;
   background:#f1ebf2;
   border-radius:20px;
   margin-bottom:22px;
 }
-.ornament {width:95px;height:75px;margin:auto auto 15px}
-.eyebrow {
-  color:var(--plum);
-  font-size:11px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-}
+.ornament {width:135px;height:85px;margin:0 auto 10px}
 h1 {
   font-family:Georgia,serif;
   color:var(--plum);
-  font-size:34px;
+  font-size:35px;
   font-weight:normal;
   line-height:1.2;
   margin:12px 0;
@@ -52,7 +47,15 @@ h2 {
   color:var(--plum);
   font-weight:normal;
 }
+h3 {
+  font-family:Georgia,serif;
+  font-size:19px;
+  color:var(--plum);
+  font-weight:normal;
+  margin:20px 0 8px;
+}
 p {margin:10px 0}
+.subtitle {color:var(--muted)}
 .card {
   background:white;
   border:1px solid var(--line);
@@ -60,7 +63,6 @@ p {margin:10px 0}
   padding:24px;
   margin-bottom:18px;
 }
-.subtitle {color:var(--muted)}
 .hint {
   background:#f6f1f6;
   border-left:3px solid var(--plum);
@@ -72,7 +74,7 @@ label {
   display:block;
   font-size:14px;
   font-weight:600;
-  margin:17px 0 7px;
+  margin:15px 0 7px;
 }
 input,select,textarea {
   width:100%;
@@ -101,8 +103,41 @@ textarea {min-height:85px;resize:vertical}
 }
 .day.active {background:var(--plum);color:white}
 .day.done {border-bottom:3px solid #a48aa7}
-.question {margin-bottom:20px}
-.question label {font-weight:500}
+.question {margin-bottom:21px}
+.question > label {font-weight:500}
+.section-tag {
+  display:inline-block;
+  padding:5px 11px;
+  border-radius:20px;
+  background:var(--lilac);
+  color:var(--plum);
+  font-size:12px;
+  margin-bottom:8px;
+}
+.choice-list {
+  display:grid;
+  gap:9px;
+  margin-top:9px;
+}
+.choice {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:14px;
+  font-weight:normal;
+  margin:0;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  cursor:pointer;
+}
+.choice input {
+  width:18px;
+  height:18px;
+  margin:2px 0 0;
+  accent-color:var(--plum);
+  flex-shrink:0;
+}
 .actions {
   display:flex;
   flex-wrap:wrap;
@@ -125,43 +160,103 @@ footer {
   font-family:Georgia,serif;
   padding:25px 10px;
 }
+.hidden {display:none!important}
+.print-only {display:none}
+
 @media(max-width:420px) {
   body {padding:12px 9px}
   .card {padding:19px}
-  h1 {font-size:29px}
+  h1 {font-size:30px}
 }
 @media print {
-  body {background:white;padding:0}
-  .no-print {display:none!important}
-  .card,header {box-shadow:none;break-inside:avoid}
+  @page {size:A4;margin:15mm}
+  body {background:white;padding:0;color:#39333b}
+  body > main {display:none!important}
+  .print-only {display:block!important}
+  .print-cover {
+    text-align:center;
+    padding:25px 10px 35px;
+    border-bottom:2px solid #765d79;
+    margin-bottom:22px;
+  }
+  .print-cover h1 {
+    font-family:Georgia,serif;
+    font-size:30px;
+    color:#765d79;
+  }
+  .print-day {
+    break-inside:avoid;
+    page-break-inside:avoid;
+    border:1px solid #e5dce6;
+    border-radius:9px;
+    padding:15px;
+    margin-bottom:16px;
+  }
+  .print-day h2 {
+    font-size:20px;
+    color:#765d79;
+    border-bottom:1px solid #e5dce6;
+    padding-bottom:7px;
+  }
+  .print-section {
+    color:#765d79;
+    font-weight:bold;
+    font-size:14px;
+    margin-top:15px;
+  }
+  .print-answer {margin:10px 0;font-size:12px}
+  .print-question {font-weight:bold;color:#765d79}
+  .print-reflection {
+    break-inside:avoid;
+    border:1px solid #e5dce6;
+    padding:17px;
+    border-radius:9px;
+  }
+  .print-footer {
+    text-align:center;
+    margin-top:25px;
+    color:#765d79;
+    font-family:Georgia,serif;
+  }
 }
 </style>
 </head>
+
 <body>
 <main>
 
 <header>
-<svg class="ornament" viewBox="0 0 100 80" fill="none"
-stroke="#927a96" stroke-width="1.1">
-  <path d="M50 68 C50 48 47 35 50 12"/>
-  <path d="M50 43 C32 44 20 31 24 19 C39 18 49 28 50 43Z"/>
-  <path d="M50 55 C68 54 81 42 76 30 C62 30 52 40 50 55Z"/>
-  <path d="M50 12 C40 8 40 0 50 2 C60 0 60 8 50 12Z"/>
-  <path d="M18 68 Q50 60 82 68"/>
-  <path d="M12 73 Q50 65 88 73"/>
+<svg class="ornament" viewBox="0 0 135 85"
+fill="none" stroke="#927a96" stroke-width="1.3"
+stroke-linecap="round" stroke-linejoin="round">
+  <path d="M44 9 C22 15 19 42 34 57
+  C47 70 66 65 75 52
+  C55 58 34 43 38 25
+  C39 18 42 13 44 9Z"/>
+  <path d="M62 41
+  C61 33 68 28 76 31
+  C80 21 94 22 98 32
+  C108 30 115 38 110 46
+  C119 49 116 60 105 60
+  L69 60 C59 60 56 50 62 41Z"/>
+  <path d="M16 69 Q66 77 119 69"/>
+  <path d="M28 75 Q66 81 107 75"/>
+  <circle cx="94" cy="12" r="2"/>
+  <path d="M110 13 L110 22 M105 17.5 L115 17.5"/>
 </svg>
-<div class="eyebrow">Autoconhecimento e bem-estar</div>
+
 <h1>Meu Diário do Sono</h1>
 <p class="subtitle">Cinco dias para observar como você dorme.</p>
-<p>Antes de começarmos o nosso Desafio do Sono, queremos convidar você a olhar com mais atenção para suas noites e reconhecer seus hábitos.</p>
+<p>Antes de iniciarmos o Desafio do Sono, quero convidar você a olhar com mais atenção para suas noites e reconhecer seus hábitos.</p>
 </header>
 
 <section class="card">
 <h2>Antes de começar</h2>
-<p>Durante os próximos cinco dias, nossa proposta é observar como está seu sono atualmente.</p>
-<p>Não tente mudar sua rotina ou criar novos hábitos neste momento. Apenas observe como seu corpo e sua mente se comportam.</p>
+<p>Durante os próximos cinco dias, minha proposta é que você observe como está seu sono atualmente.</p>
+<p>Você encontrará dois momentos de observação: pela manhã, para registrar como foi sua noite, e à noite, para observar como foi seu dia.</p>
+<p>Você pode preencher cada parte no momento indicado ou, se preferir, fazer todo o preenchimento à noite, conforme for mais conveniente para sua rotina.</p>
 <div class="hint">
-Não é necessário preencher tudo de uma vez. Reserve alguns minutos pela manhã para registrar como foi sua noite anterior.
+O mais importante é registrar suas percepções da maneira mais fiel possível. Não tente mudar seus hábitos neste momento. Apenas observe e reconheça sua rotina.
 </div>
 <label>Seu nome</label>
 <input id="nome" placeholder="Digite seu nome">
@@ -171,20 +266,20 @@ Não é necessário preencher tudo de uma vez. Reserve alguns minutos pela manh�
 
 <section class="card">
 <h2>Minha observação diária</h2>
-<p class="subtitle">Selecione o dia e registre suas percepções.</p>
+<p class="subtitle">Selecione o dia e registre suas percepções. Você pode voltar e complementar as respostas sempre que precisar.</p>
 <div class="days no-print" id="days"></div>
 <div id="registro"></div>
 <div class="actions no-print">
 <button class="primary" onclick="salvarDia()">Salvar registro</button>
 <button class="secondary" onclick="proximo()">Próximo dia</button>
 </div>
-<div class="status" id="status">Seus registros são salvos neste dispositivo.</div>
+<div class="status" id="status">Seus registros são salvos automaticamente neste dispositivo.</div>
 </section>
 
 <section class="card">
-<h2>Minha reflexão ao final dos cinco dias</h2>
-<p>Agora que você observou seu sono durante alguns dias, reserve um momento para refletir:</p>
-<label>1. O que mais chamou sua atenção durante essa semana?</label>
+<h2>Reflexão ao final dos cinco dias</h2>
+<p>Agora que você observou seu sono durante esses dias, reserve um momento para refletir:</p>
+<label>1. O que mais chamou sua atenção durante esses dias?</label>
 <textarea id="ref1" placeholder="Registre suas percepções..."></textarea>
 <label>2. Você percebeu algum hábito ou comportamento que pode estar influenciando seu sono?</label>
 <textarea id="ref2" placeholder="Conte o que observou..."></textarea>
@@ -193,14 +288,6 @@ Não é necessário preencher tudo de uma vez. Reserve alguns minutos pela manh�
 </section>
 
 <section class="card" style="text-align:center">
-<svg width="65" height="55" viewBox="0 0 65 55" fill="none"
-stroke="#927a96" stroke-width="1.1">
-<path d="M36 5 C14 8 13 39 35 47 C47 51 58 43 59 31 C44 40 27 25 36 5Z"/>
-<path d="M8 14 Q15 8 22 14 M11 43 Q17 37 23 43"/>
-<circle cx="49" cy="8" r="2"/>
-</svg>
-<h2>Um convite ao autocuidado</h2>
-<p>Conhecer nossos hábitos é o primeiro passo para construir mudanças mais conscientes.</p>
 <p>Não existe certo ou errado neste exercício. Existe observação, autoconhecimento e a oportunidade de cuidar melhor de você.</p>
 <p style="color:var(--plum);font-family:Georgia,serif">
 Nos vemos no Desafio do Sono.
@@ -208,36 +295,48 @@ Nos vemos no Desafio do Sono.
 </section>
 
 <div class="no-print" style="text-align:center;margin:25px 0">
-<button class="primary" onclick="exportar()">Finalizar e baixar meu diário</button>
-<p class="status">Depois de baixar, envie o arquivo para a organização do desafio pelo WhatsApp ou e-mail.</p>
-<button class="secondary" onclick="window.print()">Imprimir / Salvar em PDF</button>
+<button class="primary" onclick="gerarRelatorio()">
+Gerar relatório completo
+</button>
+<p class="status">
+Na próxima tela, escolha a opção de imprimir ou salvar como PDF para enviar seu diário.
+</p>
 </div>
 
-<footer>
-Um olhar mais atento para suas noites começa aqui.
-</footer>
+<footer>Um olhar mais atento para suas noites começa aqui.</footer>
 </main>
+
+<div class="print-only" id="relatorio"></div>
 
 <script>
 const perguntas = [
- {id:"cama",t:"Que horas costumo ir para a cama?",type:"time"},
- {id:"demora",t:"Quanto tempo aproximadamente demoro para dormir?",type:"select",
-  op:["Menos de 15 minutos","De 15 a 30 minutos","De 30 a 60 minutos","Mais de 1 hora"]},
- {id:"acordar",t:"Acordo durante a madrugada? Quantas vezes?",type:"select",
-  op:["Não acordo","1 vez","2 vezes","3 vezes ou mais"]},
- {id:"reparador",t:"Quando acordo, sinto que tive um sono reparador?",type:"select",
-  op:["Sim, na maioria das vezes","Às vezes","Raramente","Não, acordo sem me sentir descansada"]},
- {id:"acordarhora",t:"Que horas costumo acordar?",type:"time"},
- {id:"cansaco",t:"Sinto sono ou cansaço durante o dia?",type:"select",
-  op:["Não","Poucas vezes","Frequentemente","Todos os dias"]},
- {id:"pensamentos",t:"Costumo deitar com muitos pensamentos ou preocupações?",type:"select",
-  op:["Não","Às vezes","Frequentemente","Quase todas as noites"]},
- {id:"celular",t:"Costumo usar o celular até pegar no sono?",type:"select",
-  op:["Não","Às vezes","Frequentemente","Todas as noites"]}
+ {id:"cama",t:"Que horas foi para a cama?",type:"time",grupo:"manha"},
+ {id:"demora",t:"Quanto tempo aproximadamente demorou para dormir?",type:"select",
+  op:["Menos de 15 minutos","De 15 a 30 minutos","De 30 a 60 minutos","Mais de 1 hora"],grupo:"manha"},
+ {id:"acordar",t:"Acordou durante a madrugada?",type:"select",
+  op:["Não","Sim, uma vez","Sim, duas vezes","Sim, três vezes ou mais"],grupo:"manha"},
+ {id:"sensacoes",t:"Quando acordou durante a madrugada, como estava se sentindo?",type:"multiple",
+  op:["Muitos pensamentos","Ansiedade","Preocupações","Fome","Vontade de fazer xixi","Outro motivo"],grupo:"manha",cond:"acordar"},
+ {id:"outro",t:"Se quiser, descreva outro motivo:",type:"text",grupo:"manha",cond:"outro"},
+ {id:"voltar",t:"Demorou para voltar a dormir?",type:"select",
+  op:["Não, voltei a dormir rapidamente","Sim, demorei um pouco","Sim, demorei bastante","Não consegui voltar a dormir"],grupo:"manha",cond:"acordar"},
+ {id:"acordarhora",t:"Que horas acordou definitivamente?",type:"time",grupo:"manha"},
+ {id:"reparador",t:"Como se sentiu ao acordar?",type:"select",
+  op:["Acordei descansada","Acordei um pouco cansada","Acordei muito cansada"],grupo:"manha"},
+ {id:"pensamentos",t:"Quando se deitou para dormir, tinha muitos pensamentos ou preocupações?",type:"select",
+  op:["Sim","Não"],grupo:"manha"},
+ {id:"celular",t:"Usou o celular até pegar no sono?",type:"select",
+  op:["Sim","Não"],grupo:"manha"},
+ {id:"disposicao",t:"Como foi sua disposição ao longo do dia?",type:"multiple",
+  op:["Tive boa disposição durante todo o dia","Senti sono ou cansaço pela manhã","Senti sono ou cansaço à tarde","Senti sono ou cansaço à noite","Senti sono ou cansaço em vários momentos do dia"],grupo:"noite"}
 ];
 
 let dia=0;
 let dados=JSON.parse(localStorage.getItem("sono5dados")||"{}");
+
+function lerDia(i) {
+ return dados[i] || {};
+}
 
 function persistir() {
  localStorage.setItem("sono5dados",JSON.stringify(dados));
@@ -248,10 +347,16 @@ function persistir() {
 }
 
 function capturar() {
- let r={};
+ let r=lerDia(dia);
  perguntas.forEach(p=>{
-  let el=document.getElementById(p.id);
-  if(el) r[p.id]=el.value;
+  if(p.type==="multiple") {
+   r[p.id]=Array.from(document.querySelectorAll(
+    `input[name="${p.id}"]:checked`
+   )).map(el=>el.value);
+  } else {
+   let el=document.getElementById(p.id);
+   if(el) r[p.id]=el.value;
+  }
  });
  let obs=document.getElementById("obs");
  if(obs) r.obs=obs.value;
@@ -259,28 +364,82 @@ function capturar() {
  persistir();
 }
 
-function montar() {
- document.getElementById("days").innerHTML=
-  Array.from({length:5},(_,i)=>
-   `<button class="day ${i===dia?'active':''} ${dados[i]?'done':''}"
-   onclick="abrir(${i})">Dia ${i+1}${dados[i]?' ✓':''}</button>`
-  ).join("");
+function criarCampo(p,d) {
+ let val=d[p.id];
+ let condClass="";
+ if(p.cond==="acordar") condClass=" campo-acordar";
+ if(p.cond==="outro") condClass=" campo-outro";
+ let html=`<div class="question${condClass}" id="box-${p.id}">`;
+ html+=`<label>${p.t}</label>`;
 
- let d=dados[dia]||{};
- document.getElementById("registro").innerHTML=
- `<h2>Dia ${dia+1}</h2>`+
- perguntas.map(p=>`
- <div class="question">
- <label>${p.t}</label>
- ${p.type==="time"
- ?`<input type="time" id="${p.id}" value="${d[p.id]||''}">`
- :`<select id="${p.id}">
- <option value="">Selecione uma opção</option>
- ${p.op.map(o=>`<option ${d[p.id]===o?'selected':''}>${o}</option>`).join("")}
- </select>`}
- </div>`).join("")+
- `<label>Observações adicionais (opcional)</label>
- <textarea id="obs" placeholder="Algo diferente que você percebeu?">${d.obs||""}</textarea>`;
+ if(p.type==="time") {
+  html+=`<input type="time" id="${p.id}" value="${val||""}">`;
+ }
+ if(p.type==="text") {
+  html+=`<input type="text" id="${p.id}" value="${escapar(val||"")}" placeholder="Digite aqui">`;
+ }
+ if(p.type==="select") {
+  html+=`<select id="${p.id}">
+  <option value="">Selecione uma opção</option>
+  ${p.op.map(o=>`<option value="${escapar(o)}" ${val===o?"selected":""}>${escapar(o)}</option>`).join("")}
+  </select>`;
+ }
+ if(p.type==="multiple") {
+  let selecionados=Array.isArray(val)?val:[];
+  html+=`<div class="choice-list">`;
+  p.op.forEach((o,i)=>{
+   let checked=selecionados.includes(o)?"checked":"";
+   html+=`<label class="choice">
+   <input type="checkbox" name="${p.id}" value="${escapar(o)}" ${checked}>
+   <span>${escapar(o)}</span></label>`;
+  });
+  html+=`</div>`;
+ }
+ html+="</div>";
+ return html;
+}
+
+function atualizarCondicoes() {
+ let d=lerDia(dia);
+ let despertou=d.acordar && d.acordar!=="Não";
+ let bSens=document.getElementById("box-sensacoes");
+ let bVoltar=document.getElementById("box-voltar");
+ let bOutro=document.getElementById("box-outro");
+ if(bSens) bSens.classList.toggle("hidden",!despertou);
+ if(bVoltar) bVoltar.classList.toggle("hidden",!despertou);
+ if(bOutro) bOutro.classList.toggle("hidden",
+  !despertou || !(d.sensacoes||[]).includes("Outro motivo"));
+}
+
+function montar() {
+ let d=lerDia(dia);
+ document.getElementById("days").innerHTML=
+ Array.from({length:5},(_,i)=>
+ `<button class="day ${i===dia?'active':''} ${dados[i]?'done':''}"
+ onclick="abrir(${i})">Dia ${i+1}${dados[i]?' ✓':''}</button>`
+ ).join("");
+
+ let html=`<h2>Dia ${dia+1}</h2>
+ <div class="section-tag">Registro da manhã — Como foi minha noite?</div>`;
+ perguntas.filter(p=>p.grupo==="manha").forEach(p=>{
+  html+=criarCampo(p,d);
+ });
+ html+=`<div class="hint">Este registro se refere à noite anterior e ao momento em que você acordou.</div>
+ <h3>Registro da noite — Como foi meu dia?</h3>
+ <div class="section-tag">Preencher à noite</div>`;
+ perguntas.filter(p=>p.grupo==="noite").forEach(p=>{
+  html+=criarCampo(p,d);
+ });
+ html+=`<label>Observações adicionais (opcional)</label>
+ <textarea id="obs" placeholder="Algo diferente que você percebeu?">${escapar(d.obs||"")}</textarea>`;
+ document.getElementById("registro").innerHTML=html;
+
+ document.querySelectorAll("#registro input,#registro select,#registro textarea")
+ .forEach(el=>{
+  el.addEventListener("change",()=>{capturar();atualizarCondicoes();});
+  el.addEventListener("input",()=>{capturar();atualizarCondicoes();});
+ });
+ atualizarCondicoes();
 }
 
 function salvarDia() {
@@ -298,53 +457,104 @@ function abrir(n) {
 
 function proximo() {
  capturar();
- if(dia<4) {dia++;montar();}
- else document.getElementById("status").textContent=
- "Você concluiu os cinco dias de observação.";
+ if(dia<4) {
+  dia++;
+  montar();
+ } else {
+  document.getElementById("status").textContent=
+  "Você chegou ao quinto dia de observação.";
+ }
 }
 
-function exportar() {
+function valor(id) {
+ return document.getElementById(id).value.trim()||"Não preenchido";
+}
+
+function escapar(s) {
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function resposta(d,p) {
+ let v=d[p.id];
+ if(p.type==="multiple") {
+  return Array.isArray(v)&&v.length?v.join(", "):"Não preenchido";
+ }
+ return v||"Não preenchido";
+}
+
+function gerarRelatorio() {
  capturar();
- const nome=document.getElementById("nome").value||"Participante";
- let texto="DIÁRIO DE OBSERVAÇÃO DO SONO\n";
- texto+="Nome: "+nome+"\n";
- texto+="Início: "+document.getElementById("inicio").value+"\n\n";
+ let html=`<div class="print-cover">
+ <h1>Meu Diário do Sono</h1>
+ <p>Cinco dias de observação</p>
+ <p><strong>Participante:</strong> ${escapar(valor("nome"))}</p>
+ <p><strong>Data de início:</strong> ${escapar(valor("inicio"))}</p>
+ </div>`;
 
  for(let i=0;i<5;i++) {
-  texto+="DIA "+(i+1)+"\n";
-  let d=dados[i]||{};
-  perguntas.forEach(p=>{
-   texto+=p.t+"\n"+(d[p.id]||"Não preenchido")+"\n";
+  let d=lerDia(i);
+  html+=`<section class="print-day">
+  <h2>Dia ${i+1}</h2>
+  <div class="print-section">Registro da manhã — Como foi minha noite?</div>`;
+  perguntas.filter(p=>p.grupo==="manha").forEach(p=>{
+   let ocultar=(p.cond==="acordar" && (!d.acordar||d.acordar==="Não"));
+   ocultar=ocultar||(p.cond==="outro" &&
+    !(d.sensacoes||[]).includes("Outro motivo"));
+   if(ocultar)return;
+   html+=`<div class="print-answer">
+   <div class="print-question">${escapar(p.t)}</div>
+   <div>${escapar(resposta(d,p))}</div></div>`;
   });
-  texto+="Observações: "+(d.obs||"")+"\n\n";
+  html+=`<div class="print-section">Registro da noite — Como foi meu dia?</div>`;
+  perguntas.filter(p=>p.grupo==="noite").forEach(p=>{
+   html+=`<div class="print-answer">
+   <div class="print-question">${escapar(p.t)}</div>
+   <div>${escapar(resposta(d,p))}</div></div>`;
+  });
+  html+=`<div class="print-answer">
+  <div class="print-question">Observações adicionais</div>
+  <div>${escapar(d.obs||"Nenhuma observação registrada")}</div>
+  </div></section>`;
  }
- texto+="REFLEXÃO FINAL\n";
- texto+="O que mais chamou sua atenção?\n"+
- document.getElementById("ref1").value+"\n\n";
- texto+="Hábitos que podem influenciar o sono:\n"+
- document.getElementById("ref2").value+"\n\n";
- texto+="O que gostaria de melhorar?\n"+
- document.getElementById("ref3").value+"\n";
 
- const blob=new Blob(["\uFEFF"+texto],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="Diario-do-Sono-"+nome.replace(/\s+/g,"-")+".txt";
- a.click();
- URL.revokeObjectURL(url);
- document.getElementById("status").textContent=
- "Arquivo gerado! Agora envie o arquivo para a organização do desafio.";
+ html+=`<section class="print-reflection">
+ <h2>Reflexão ao final dos cinco dias</h2>`;
+ [
+  ["O que mais chamou sua atenção?", "ref1"],
+  ["Você percebeu algum hábito ou comportamento que pode estar influenciando seu sono?", "ref2"],
+  ["O que você gostaria de melhorar em relação ao seu sono?", "ref3"]
+ ].forEach(([t,id])=>{
+  html+=`<div class="print-answer">
+  <div class="print-question">${t}</div>
+  <div>${escapar(valor(id))}</div></div>`;
+ });
+ html+=`</section>
+ <div class="print-footer">
+ Não existe certo ou errado neste exercício. Existe observação,
+ autoconhecimento e a oportunidade de cuidar melhor de você.
+ <p>Nos vemos no Desafio do Sono.</p>
+ </div>`;
+
+ document.getElementById("relatorio").innerHTML=html;
+ window.print();
 }
 
-document.getElementById("nome").value=localStorage.getItem("sono5nome")||"";
-document.getElementById("inicio").value=localStorage.getItem("sono5inicio")||"";
+document.getElementById("nome").value=
+ localStorage.getItem("sono5nome")||"";
+document.getElementById("inicio").value=
+ localStorage.getItem("sono5inicio")||"";
+
 ["ref1","ref2","ref3"].forEach(id=>{
- document.getElementById(id).value=localStorage.getItem("sono5"+id)||"";
+ document.getElementById(id).value=
+ localStorage.getItem("sono5"+id)||"";
  document.getElementById(id).addEventListener("input",persistir);
 });
 document.getElementById("nome").addEventListener("input",persistir);
 document.getElementById("inicio").addEventListener("change",persistir);
+
 montar();
 </script>
 </body>
